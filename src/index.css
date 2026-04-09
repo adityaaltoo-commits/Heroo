@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap');
+
+@variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-neon-blue: #00F0FF;
+  --color-neon-blue-glow: rgba(0, 240, 255, 0.5);
+  
+  --animate-glow: glow 2s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-neon-blue-glow); }
+  50% { box-shadow: 0 0 20px var(--color-neon-blue-glow); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --border: 0 0% 90%;
+}
+
+.dark {
+  --background: 0 0% 5%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+}
+
+body {
+  @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] font-sans selection:bg-neon-blue selection:text-black transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-black text-white;
+}
+
+.dark .bg-white {
+  @apply bg-black;
+}
+
+.dark .text-black {
+  @apply text-white;
+}
+
+.dark .border-black\/5 {
+  @apply border-white/10;
+}
+
+.dark .bg-gray-100 {
+  @apply bg-white/5;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-white/5;
+}
+
+.dark .text-black\/40 {
+  @apply text-white/40;
+}
+
+.dark .text-black\/60 {
+  @apply text-white/60;
+}
+
+.dark .border-black\/10 {
+  @apply border-white/10;
+}
+
+.dark .hover:bg-black\/5:hover {
+  @apply hover:bg-white/5;
+}
+
+.neon-glow {
+  text-shadow: 0 0 10px var(--color-neon-blue-glow);
+}
+
+.neon-border {
+  border: 1px solid var(--color-neon-blue);
+  box-shadow: 0 0 10px var(--color-neon-blue-glow);
+}
+
+.neon-button {
+  @apply bg-neon-blue text-black font-bold px-8 py-3 rounded-none transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,240,255,0.8)];
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-white;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-blue;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  @apply bg-neon-blue/40;
+}
