@@ -1,67 +1,43 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { CartProvider } from './context/CartContext';
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import LoadingAnimation from './components/LoadingAnimation';
-import ScrollProgress from './components/ScrollProgress';
-import { Toaster } from 'sonner';
-
-// Pages
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import ProductDetail from './pages/ProductDetail';
-import CustomPrint from './pages/CustomPrint';
-import Lookbook from './pages/Lookbook';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import Cart from './pages/Cart';
-import Auth from './pages/Auth';
 import Admin from './pages/Admin';
-import Wishlist from './pages/Wishlist';
-import Support from './pages/Support';
+import CmsPage from './pages/CmsPage';
+import { CartProvider } from './context/CartContext';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) return <LoadingAnimation />;
-
   return (
     <CartProvider>
-      <Toaster position="top-center" richColors />
       <Router>
-        <ScrollToTop />
-        <ScrollProgress />
-        <div className="flex flex-col min-h-screen">
+        <div className="min-h-screen bg-[#060b16]">
           <Navbar />
-          <main className="flex-grow">
+          <main>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Shop />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/custom" element={<CustomPrint />} />
-              <Route path="/lookbook" element={<Lookbook />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/account" element={<Auth />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/wishlist" element={<Wishlist />} />
-              <Route path="/support" element={<Support />} />
-              <Route path="/shipping" element={<Support />} />
-              <Route path="/privacy" element={<Support />} />
-              <Route path="/faq" element={<Support />} />
+
+              <Route path="/services/minecraft-hosting/" element={<CmsPage />} />
+              <Route path="/services/container-hosting/" element={<CmsPage />} />
+              <Route path="/services/dedicated-hosting/" element={<CmsPage />} />
+              <Route path="/services/ddos-protection/" element={<CmsPage />} />
+              <Route path="/services/datacenter-colocation/" element={<CmsPage />} />
+              <Route path="/marketplace/" element={<CmsPage />} />
+              <Route path="/contact/" element={<CmsPage />} />
+              <Route path="/kb/" element={<CmsPage />} />
+              <Route path="/docs/devspace-cli/" element={<CmsPage />} />
+
+              <Route path="/legal/about-us/" element={<CmsPage />} />
+              <Route path="/legal/sla/client/" element={<CmsPage />} />
+              <Route path="/legal/sla/colocation/" element={<CmsPage />} />
+              <Route path="/legal/shulker-mc-store-tos/" element={<CmsPage />} />
+              <Route path="/legal/refund-policy/" element={<CmsPage />} />
+              <Route path="/legal/copyright-policy/" element={<CmsPage />} />
+              <Route path="/legal/disclaimer/" element={<CmsPage />} />
+              <Route path="/legal/terms-of-service/" element={<CmsPage />} />
+              <Route path="/legal/privacy-policy/" element={<CmsPage />} />
+
+              <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </main>
           <Footer />
